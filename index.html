@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Photo Gallery - NASA, BBC, National Geographic</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <i class="fas fa-camera"></i>
+                    Daily Photo Gallery
+                </h1>
+                <nav class="nav">
+                    <button class="nav-btn active" data-source="all">All</button>
+                    <button class="nav-btn" data-source="nasa">NASA</button>
+                    <button class="nav-btn" data-source="bbc">BBC</button>
+                    <button class="nav-btn" data-source="natgeo">Nat Geo</button>
+                    <button class="nav-btn" data-source="unsplash">Unsplash</button>
+                    <button class="nav-btn" data-source="pexels">Pexels</button>
+                    <button class="nav-btn" data-source="pixabay">Pixabay</button>
+                    <button class="nav-btn" data-source="getty">Getty</button>
+                </nav>
+                <div class="controls">
+                    <button id="refresh-btn" class="refresh-btn">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                    <button id="dark-mode-toggle" class="dark-mode-toggle">
+                        <i class="fas fa-moon"></i>
+                        <span class="toggle-text">Dark</span>
+                    </button>
+                    <div class="search-container">
+                        <input type="text" id="search-input" placeholder="Search photos...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Loading amazing photos...</p>
+            </div>
+            
+            <div class="gallery" id="gallery">
+                <!-- Photos will be dynamically loaded here -->
+            </div>
+            
+            <div class="no-results" id="no-results" style="display: none;">
+                <i class="fas fa-image"></i>
+                <h3>No photos found</h3>
+                <p>Try adjusting your filters or search terms</p>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal" id="photo-modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <img id="modal-image" src="" alt="">
+                <div class="modal-info">
+                    <h3 id="modal-title"></h3>
+                    <p id="modal-description"></p>
+                    <div class="modal-meta">
+                        <span id="modal-source"></span>
+                        <span id="modal-date"></span>
+                    </div>
+                    <a id="modal-link" href="#" target="_blank" class="modal-link">
+                        View Original <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Daily Photo Gallery. Images from NASA APOD, BBC News, and National Geographic.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
